@@ -2,6 +2,7 @@
    Geldt op schermen smaller dan 1100px en komt bovenop style.css.
    Alle maten komen uit je Figma-frame van 390 breed. */
 
+html { overflow-x: clip; }
 body { min-width: 0; }
 
 h2 { font-size: 40px; line-height: 41.3px; }
@@ -85,9 +86,9 @@ main h2, .projecten > p, .aanpak > p { text-align: center; }
 .top { padding-top: 32px; }
 
 .naam {
-  max-width: 300px;
+  max-width: 358px;
   margin: 0 auto 8px;
-  font-size: 48px;
+  font-size: min(48px, 13.3vw);
   line-height: 63.8px;
   white-space: normal;
 }
@@ -214,6 +215,67 @@ footer nav { flex-direction: column; gap: 16px; text-align: center; }
 /* Andere projecten */
 .overzicht { margin-top: 72px; }
 .overzicht .cards + .cards { margin: 40px 0 0; }
+
+/* ---------- CASEPAGINA'S (Steltenlopers en Unhoused) ---------- */
+
+.case-hero { min-height: 0; }
+
+/* Elke sectie: eerst de titel, dan de visual, dan de tekst.
+   "display: contents" legt titel, visuals en tekst los in één kolom, "order" bepaalt de volgorde. */
+.case, .case.vertrekpunt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 16px;
+  margin: 72px 0 0;
+}
+.case + .overzicht { margin-top: 72px; }
+.case-tekst, .resultaat .case-tekst, .case-tekst > div, .stijl { display: contents; }
+.case * { grid-column: 1 / -1; }
+
+.case-tekst h2 { order: -2; margin-bottom: 24px; }
+.case > figure, .case > img, .schermen { order: -1; margin-bottom: 16px; }
+
+.scherm, .vertrekpunt .scherm, .opdracht-beeld { width: 100%; height: auto; }
+.vertrekpunt .scherm { margin-bottom: 4px; }
+
+/* Proces: per stap de titel, de visual en de uitleg */
+.proces h3:nth-of-type(1) { order: 1; }
+.proces .palet, .proces figure { margin-top: 8px; }
+.proces .stijl figure:nth-child(1), .proces .stijl figure:nth-child(3) { order: 2; }
+.proces p:nth-of-type(1) { order: 3; margin-top: 16px; }
+.proces h3:nth-of-type(2) { order: 4; margin-top: 32px; }
+.proces .stijl figure:nth-child(2), .proces .stijl figure:nth-child(4), .wireframes { order: 5; }
+.proces p:nth-of-type(2) { order: 6; margin-top: 16px; }
+.proces h3:nth-of-type(3) { order: 7; margin-top: 32px; }
+.proces p:nth-of-type(3) { order: 8; }
+.proces.midden p:nth-of-type(1) { margin-top: 0; } /* Unhoused: geen visual bij stap 1 */
+
+.palet { gap: 8px; }
+.palet span { height: 80px; }
+.palet.nieuw span { height: 96px; }
+
+/* De twee lettertypes staan naast elkaar. */
+.stijl figure:nth-child(2) { grid-column: 1; align-self: end; }
+.stijl figure:nth-child(4) { grid-column: 2; align-self: end; }
+.highgate { width: 100px; margin: 8px 0; }
+.arial { margin: 0 0 8px; font-size: 40px; line-height: 40px; }
+
+.citaat { margin-top: 32px; }
+.citaat img { width: 60px; margin-bottom: 8px; }
+.citaat blockquote { font-size: 28px; line-height: 36px; white-space: normal; }
+.citaat figcaption { margin-top: 8px; line-height: 24px; }
+
+/* Unhoused */
+.mockup.unhoused { object-position: 50% 24.2%; }
+.wireframes { gap: 10px; margin-top: 8px; }
+.wireframes div { flex: 260.6 1 0; gap: 10px; min-width: 0; }
+.wireframes > img { flex: 245.4 1 0; width: 0; min-width: 0; height: auto; }
+.wireframes div img { width: 100%; }
+
+/* Poster over de volle breedte, de twee gsm-schermen eronder */
+.schermen { flex-wrap: wrap; gap: 16px; }
+.schermen img { flex: 1 1 0; width: 0; min-width: 0; height: auto; }
+.schermen .poster { flex: 0 0 100%; }
 
 /* Heel smalle gsm's: zo past je mailadres nog op één regel. */
 @media (max-width: 350px) {
