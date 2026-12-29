@@ -187,9 +187,10 @@ footer nav { flex-direction: column; gap: 16px; text-align: center; }
 .icoon { height: 64px; margin-bottom: 8px; }
 .icoon.sitemap { height: 56px; margin-top: 0; }
 
-/* Geschrankt zoals Mijn aanpak: de tweede staat rechts. */
+/* Geschrankt: bij de tweede staan icoon, titel en tools rechts. De tekst blijft links, dat leest vlotter. */
 .kolom:nth-child(even) { text-align: right; }
 .kolom:nth-child(even) .icoon { margin-left: auto; }
+.kolom:nth-child(even) p:last-child { text-align: left; }
 
 /* Werken met mij */
 .werken { margin-top: 72px; text-align: left; }
