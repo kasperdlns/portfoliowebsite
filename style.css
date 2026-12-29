@@ -1,0 +1,425 @@
+/* ---------- FONTS ---------- */
+
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/roboto.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+/* Forager komt van Adobe Fonts. Voorlopig leest de pagina het font dat
+   op je eigen Mac geactiveerd is. Voor een site die online staat, is een
+   webproject van Adobe Fonts nodig (een <link> in index.html). */
+@font-face {
+  font-family: "Forager Vet";
+  src: local("Forager Bold"), local("Forager-Bold");
+}
+@font-face {
+  font-family: "Forager Gewoon";
+  src: local("Forager Regular"), local("Forager-Regular"), local("Forager");
+}
+@font-face {
+  font-family: "Forager Knop";
+  src: local("Forager Regular Overlap"), local("Forager-RegularOverlap"), local("Forager-Regular-Overlap");
+}
+@font-face {
+  font-family: "Forager Menu";
+  src: local("Forager Bold Overlap"), local("Forager-BoldOverlap"), local("Forager-Bold-Overlap");
+}
+
+/* ---------- STIJLEN UIT FIGMA ---------- */
+
+:root {
+  --white: #fffcf4;
+  --light-blue: #dbf2f0;
+  --teal: #0e7c7b;
+  --black: #07020d;
+  --yellow: #cd9908;
+  --tropical-teal: #82b9b5;
+  --placeholder: #838383;
+
+  --titel: "Forager Vet", "Forager", "forager", sans-serif;
+  --nav: "Forager Gewoon", "Forager", "forager", sans-serif;
+  --knop: "Forager Knop", "Forager Gewoon", "Forager", "forager", sans-serif;
+  --tekst: "Roboto", sans-serif;
+
+  /* 1 pixel in je Figma-frame van 1728 breed. Op een smaller scherm
+     krimpen titels, beelden en witruimte mee; leestekst blijft 16px. */
+  --u: min(1px, calc(100vw / 1728));
+}
+
+/* ---------- BASIS ---------- */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-width: 1100px;
+  overflow-x: clip;
+  background: var(--white);
+  color: var(--black);
+  font: 400 16px/27.8px var(--tekst);
+}
+
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--titel); font-weight: 700; }
+h2 { font-size: calc(62 * var(--u)); line-height: calc(64 * var(--u)); }
+h3 { font-size: calc(38 * var(--u)); line-height: calc(64 * var(--u)); color: #000; white-space: nowrap; }
+
+.top, main, footer {
+  width: calc(1600 * var(--u));
+  margin-inline: auto;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.button {
+  display: inline-block;
+  padding: 11px 61.2px 11px 63px; /* 12 x 64 in Figma, rand en letterafstand meegerekend */
+  border: 1px solid;
+  border-radius: 40px;
+  color: var(--white);
+  font: 400 16px/22px var(--knop);
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+  transition: background-color 0.1s ease-out, border-color 0.1s ease-out;
+}
+.button.geel { background: var(--yellow); border-color: var(--yellow); }
+.button.teal { background: var(--teal); border-color: var(--teal); }
+.button.teal:hover { background: var(--yellow); border-color: var(--yellow); }
+
+/* ---------- GEDEELD DOOR HERO EN FOOTER ---------- */
+
+.kader {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  padding: calc(32 * var(--u));
+  border-radius: 32px;
+  background: var(--teal);
+}
+
+.balk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--white);
+}
+.logo { font: 700 calc(38 * var(--u))/calc(64 * var(--u)) var(--titel); }
+
+/* De hamburgerknop hoort enkel bij de mobiele versie (mobiel.css). */
+.menuknop { display: none; }
+
+nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
+
+.kaart {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.cirkel {
+  position: absolute;
+  left: calc(868 * var(--u));
+  width: calc(572 * var(--u));
+  height: calc(572 * var(--u));
+  border-radius: 50%;
+  background: var(--light-blue);
+}
+
+/* ---------- MEESCROLLENDE NAVIGATIE ---------- */
+
+.scrollbalk {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  justify-content: center;
+  padding: 24px 0;
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 4px 16px rgb(7 2 13 / 0.12);
+  visibility: hidden;
+  translate: 0 -100%;
+  transition: translate 0.2s ease-out, visibility 0.2s;
+}
+.scrollbalk.zichtbaar { visibility: visible; translate: 0 0; }
+
+/* Zorgt dat de balk de titel niet bedekt als je op "Projecten" klikt. */
+.projecten { scroll-margin-top: 100px; }
+
+/* ---------- NAAM EN HERO ---------- */
+
+.top { padding-top: calc(64 * var(--u)); }
+
+.naam {
+  color: #000;
+  margin-bottom: calc(-16 * var(--u));
+  font: 700 calc(117 * var(--u))/calc(183 * var(--u)) var(--titel);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* De crème schaduw van het kader laat de onderkant van je naam vervagen. */
+.top .kader {
+  position: relative;
+  box-shadow: 0 calc(-100 * var(--u)) calc(97 * var(--u)) var(--white);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  height: calc(637 * var(--u));
+  padding: calc(22 * var(--u)) calc(200 * var(--u)) 0;
+}
+.hero .cirkel { top: calc(40 * var(--u)); }
+
+.hero-tekst { position: relative; z-index: 1; }
+
+.tagline { color: var(--teal); font-weight: 700; text-transform: uppercase; }
+
+.hero-tekst h1, .hero-tekst h2 { font-size: calc(62 * var(--u)); line-height: calc(78.8 * var(--u)); white-space: nowrap; }
+
+.intro { width: calc(650 * var(--u)); margin: calc(16 * var(--u)) 0 calc(32 * var(--u)); }
+
+.portret {
+  position: absolute;
+  right: calc(200 * var(--u));
+  bottom: 0;
+  width: calc(364.5 * var(--u));
+  height: calc(615 * var(--u));
+}
+
+/* ---------- PORTFOLIO ---------- */
+
+.projecten { margin-top: calc(73 * var(--u)); text-align: center; }
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: calc(32 * var(--u));
+  margin: calc(32 * var(--u)) 0;
+  text-align: left;
+}
+
+.card { position: relative; width: calc(446 * var(--u)); color: #000; }
+
+.foto {
+  width: 100%;
+  height: calc(307 * var(--u));
+  margin-bottom: calc(24 * var(--u));
+  border-radius: 24px;
+  object-fit: cover;
+}
+.foto.unhoused { object-position: 50% 16.3%; }
+.ricardo .foto { margin-bottom: calc(16 * var(--u)); }
+
+.pijl {
+  position: absolute;
+  top: calc(-23 * var(--u));
+  left: calc(377 * var(--u));
+  width: calc(92 * var(--u));
+}
+
+/* ---------- MIJN AANPAK ---------- */
+
+.aanpak { margin-top: calc(200 * var(--u)); color: #000; text-align: center; }
+.aanpak > p { margin: calc(32 * var(--u)) 0; }
+
+.stappen { display: flex; justify-content: space-between; text-align: left; }
+
+.stap { width: calc(379 * var(--u)); padding: 0 calc(8 * var(--u)); }
+
+.nummer {
+  display: block;
+  width: max-content;
+  margin-bottom: calc(-49.2 * var(--u));
+  background: linear-gradient(var(--yellow), rgb(205 153 8 / 0) 76.442%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 700 calc(166 * var(--u))/calc(166.8 * var(--u)) var(--titel);
+}
+
+/* ---------- LET'S CONNECT EN FOOTER ---------- */
+
+footer { margin-block: calc(200 * var(--u)) calc(64 * var(--u)); }
+
+.connect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(400 * var(--u));
+  padding: 0 calc(200 * var(--u));
+}
+.connect .cirkel { top: 50%; translate: 0 -50%; }
+
+.connect-tekst { width: calc(394 * var(--u)); }
+.connect-tekst h2 { line-height: calc(80 * var(--u)); white-space: nowrap; }
+.connect-tekst p { margin: calc(16 * var(--u)) 0 calc(32 * var(--u)); }
+
+/* Altijd in het midden van de cirkel (868 + 572 / 2 = 1154) */
+.contact {
+  position: absolute;
+  top: 50%;
+  left: calc(1154 * var(--u));
+  translate: -50% -50%;
+  display: grid;
+  gap: 32px;
+}
+.contact-item { display: flex; gap: 16px; }
+.contact-item > div { width: 304px; }
+.label { color: var(--teal); font-size: 14px; font-weight: 700; line-height: 16px; text-transform: uppercase; }
+.gegeven { font: 700 24px/48px var(--titel); white-space: nowrap; }
+
+.balk-rechts { display: flex; align-items: center; gap: 32px; }
+.socials { display: flex; }
+
+/* ---------- PAGINA OVER MIJ ---------- */
+
+/* Mijn verhaal */
+.verhaal {
+  display: flex;
+  gap: calc(32 * var(--u));
+  margin-top: calc(89 * var(--u));
+  padding-left: calc(232 * var(--u));
+}
+.verhaal h2 { width: calc(548 * var(--u)); line-height: calc(83.8 * var(--u)); text-align: right; }
+.verhaal-tekst { width: calc(630 * var(--u)); }
+.verhaal-tekst h3 { color: inherit; font-size: 16px; line-height: 27.8px; }
+.verhaal-tekst p + h3 { margin-top: 27.8px; }
+
+/* Wat ik kan */
+.kunnen { margin-top: calc(200 * var(--u)); }
+.kunnen h2 { margin-bottom: calc(64 * var(--u)); text-align: center; }
+
+.kolommen { display: flex; justify-content: space-between; }
+.kolom { width: calc(500 * var(--u)); padding-left: calc(8 * var(--u)); }
+.kolom h3 { color: inherit; }
+
+/* De iconen staan met hun onderkant op dezelfde lijn. */
+.icoon { height: calc(96.8 * var(--u)); margin-bottom: calc(16 * var(--u)); }
+.icoon.sitemap { height: calc(84.7 * var(--u)); margin-top: calc(12.1 * var(--u)); }
+
+/* Werken met mij */
+.werken { margin-top: calc(200 * var(--u)); color: #000; text-align: center; }
+.werken h2 { line-height: calc(83.8 * var(--u)); }
+
+.blokken {
+  display: grid;
+  gap: calc(16 * var(--u));
+  width: calc(700 * var(--u));
+  margin: calc(32 * var(--u)) auto calc(64 * var(--u));
+  text-align: left;
+}
+.blok {
+  padding: calc(16 * var(--u)) calc(24 * var(--u));
+  border: 2px solid var(--tropical-teal);
+  border-radius: 16px;
+}
+.blok h3 { margin-bottom: calc(8 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(48 * var(--u)); }
+.blok p { width: calc(500 * var(--u)); }
+
+/* ---------- PAGINA PROJECTEN ---------- */
+
+/* Uitgelicht project in de hero */
+.uitgelicht { justify-content: space-between; }
+.uitgelicht .hero-tekst { width: calc(511 * var(--u)); }
+.uitgelicht .intro { width: auto; margin-bottom: calc(40 * var(--u)); }
+.mockup {
+  width: calc(568 * var(--u));
+  height: calc(390.5 * var(--u));
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+/* Andere projecten */
+.overzicht { margin-top: calc(89 * var(--u)); }
+.overzicht h2 { text-align: center; }
+.overzicht .cards + .cards { margin: calc(72 * var(--u)) 0 0; }
+
+/* ---------- CASEPAGINA'S (Steltenlopers en Unhoused) ---------- */
+
+.case-hero h2 { white-space: normal; }
+/* Groeit mee als de tekst op een smaller scherm meer regels nodig heeft. */
+.case-hero {
+  height: auto;
+  min-height: calc(637 * var(--u));
+  padding-block: calc(22 * var(--u) + 24px) 24px;
+}
+
+.case {
+  display: flex;
+  margin: calc(200 * var(--u)) calc(152 * var(--u)) 0;
+}
+.case.vertrekpunt { align-items: center; gap: calc(64 * var(--u)); margin-top: calc(89 * var(--u)); }
+.case + .overzicht { margin-top: calc(200 * var(--u)); }
+
+.case-tekst { width: calc(511 * var(--u)); }
+.case-tekst h2 { margin-bottom: calc(16 * var(--u)); }
+.case-tekst h3 { color: inherit; font-size: 16px; line-height: 27.8px; }
+.case-tekst p + h3 { margin-top: calc(16 * var(--u)); }
+.case-tekst p + p { margin-top: 27.8px; }
+
+.case figcaption { color: var(--placeholder); }
+
+/* Schermafbeelding van een website */
+.scherm {
+  width: calc(720 * var(--u));
+  height: calc(411 * var(--u));
+  border: 1px solid var(--black);
+  border-radius: 16px;
+  object-fit: cover;
+}
+.vertrekpunt .scherm { height: calc(375 * var(--u)); margin-bottom: calc(8 * var(--u)); }
+
+/* Kleuren en lettertypes */
+.proces { justify-content: space-between; }
+.stijl {
+  display: grid;
+  grid-template-columns: calc(466 * var(--u)) calc(130 * var(--u));
+  align-content: start;
+  align-items: end;
+  gap: calc(29 * var(--u)) calc(77 * var(--u));
+}
+.stijl figcaption { white-space: nowrap; }
+.palet { display: flex; gap: calc(8 * var(--u)); }
+.palet span { flex: 1; height: calc(115 * var(--u)); border-radius: 16px; }
+.palet.nieuw span { height: calc(144 * var(--u)); }
+.palet .wit { border: 1px solid var(--black); background: #fff; }
+.stijl figure:first-child { align-self: start; }
+.highgate { width: calc(124 * var(--u)); margin: calc(23.6 * var(--u)) 0 calc(21.4 * var(--u)) calc(2.75 * var(--u)); }
+.arial { font: 400 calc(48 * var(--u))/calc(38.8 * var(--u)) Arial, sans-serif; }
+
+/* Eindresultaat met citaat */
+.resultaat { gap: calc(64 * var(--u)); }
+.resultaat .case-tekst { display: flex; flex-direction: column; justify-content: space-between; gap: calc(32 * var(--u)); }
+.citaat img { width: calc(84.7 * var(--u)); }
+.citaat blockquote { color: var(--teal); font: 700 calc(31 * var(--u))/calc(43.8 * var(--u)) var(--titel); white-space: nowrap; }
+.citaat figcaption { font: 400 15px/calc(43.8 * var(--u)) var(--nav); }
+
+/* ---------- ENKEL OP DE CASE UNHOUSED ---------- */
+
+.mockup.unhoused { object-position: 50% 17%; }
+
+.case.midden { align-items: center; }
+
+.opdracht-beeld {
+  width: calc(720 * var(--u));
+  height: calc(469 * var(--u));
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.wireframes, .wireframes div, .schermen { display: flex; gap: calc(16 * var(--u)); }
+.wireframes div { flex-direction: column; }
+.wireframes img, .schermen img { border: 1px solid var(--black); border-radius: 8px; }
+.wireframes > img { width: calc(245.4 * var(--u)); height: calc(427.5 * var(--u)); }
+.wireframes div img { width: calc(260.6 * var(--u)); height: auto; }
+
+/* Poster en twee telefoonschermen, samen 720 breed */
+.schermen img { width: calc(198.5 * var(--u)); height: calc(411 * var(--u)); object-fit: cover; object-position: top; }
+.schermen .poster { width: calc(291 * var(--u)); }

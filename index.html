@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <!-- Een tablet toont de verkleinde desktopversie, een gsm de mobiele versie. -->
+  <script>
+    if (Math.min(screen.width, screen.height) >= 600) document.querySelector("meta[name=viewport]").content = "width=1280";
+  </script>
+  <title>Kasper Daelemans | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobiel.css" media="(max-width: 1099px)">
+</head>
+<body>
+
+  <!-- MEESCROLLENDE NAVIGATIE: zichtbaar zodra het menu in je hero en dat in je footer allebei uit beeld zijn -->
+  <nav class="scrollbalk" aria-label="Meescrollend menu">
+    <a href="#home">Home</a>
+    <a href="over-mij.html">Over mij</a>
+    <a href="projecten.html">Projecten</a>
+    <a href="#connect">Let’s connect</a>
+  </nav>
+
+  <!-- NAAM EN HERO -->
+  <header class="top" id="home">
+    <p class="naam">Kasper Daelemans</p>
+
+    <div class="kader">
+      <div class="balk">
+        <p class="logo">Portfolio</p>
+        <!-- Enkel zichtbaar op gsm -->
+        <button class="menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu">
+          Menu
+          <span class="streepjes" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav id="hoofdmenu" aria-label="Hoofdmenu">
+          <a href="#home">Home</a>
+          <a href="over-mij.html">Over mij</a>
+          <a href="projecten.html">Projecten</a>
+          <a href="#connect">Let’s connect</a>
+        </nav>
+      </div>
+
+      <div class="kaart hero">
+        <div class="cirkel"></div>
+        <div class="hero-tekst">
+          <p class="tagline">Figma • Adobe • Webflow • Notion</p>
+          <h1>UI/UX designer<br>met een oog voor branding</h1>
+          <p class="intro">Welkom op mijn portfolio! Ik doe UI/UX design en branding. Kijk eens rond, bewonder mijn projecten en contacteer me zeker als je met een vraag zit of je geïnteresseerd bent in mijn diensten.</p>
+          <a class="button geel" href="#projecten">Bekijk mijn projecten</a>
+        </div>
+        <img class="portret" src="beelden/portret.webp" alt="Portret van Kasper Daelemans">
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTFOLIO -->
+    <section class="projecten" id="projecten">
+      <h2>Portfolio</h2>
+      <p>Hier ziet u al enkele van mijn projecten, neem zeker eens een kijkje bij al mijn projecten</p>
+
+      <div class="cards">
+        <article class="card">
+          <img class="foto" src="beelden/steltenlopers.webp" alt="Website van Steltenlopers Merchtem op een computer en telefoon">
+          <a href="steltenlopers.html"><img class="pijl" src="beelden/pijl.svg" alt="Bekijk Steltenlopers Merchtem"></a>
+          <h3>Steltenlopers Merchtem</h3>
+          <p>Redesign van de website: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </article>
+
+        <article class="card">
+          <img class="foto unhoused" src="beelden/unhoused.webp" alt="Website van Unhoused festival op een laptop">
+          <a href="unhoused.html"><img class="pijl" src="beelden/pijl.svg" alt="Bekijk Unhoused festival"></a>
+          <h3>Unhoused festival</h3>
+          <p>Redesign van de website: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </article>
+
+        <article class="card ricardo">
+          <img class="foto" src="beelden/ricardo.webp" alt="Website van Springkastelen Ricardo op een laptop">
+          <img class="pijl" src="beelden/pijl.svg" alt="">
+          <h3>Springkastelen Ricardo</h3>
+          <p>Redesign van de website: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </article>
+      </div>
+
+      <a class="button teal" href="projecten.html">Bekijk alle projecten</a>
+    </section>
+
+    <!-- MIJN AANPAK -->
+    <section class="aanpak">
+      <h2>Mijn aanpak</h2>
+      <p>Ik probeer elk project op dezelfde manier aan te pakken: alles begint bij een goede research om tot een goed eindresultaat te komen.</p>
+
+      <div class="stappen">
+        <div class="stap">
+          <span class="nummer" aria-hidden="true">01<span class="punt">.</span></span>
+          <h3>Begrijpen</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolor.</p>
+        </div>
+        <div class="stap">
+          <span class="nummer" aria-hidden="true">02<span class="punt">.</span></span>
+          <h3>Verkennen</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolor.</p>
+        </div>
+        <div class="stap">
+          <span class="nummer" aria-hidden="true">03<span class="punt">.</span></span>
+          <h3>Uitwerken</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolor.</p>
+        </div>
+        <div class="stap">
+          <span class="nummer" aria-hidden="true">04<span class="punt">.</span></span>
+          <h3>Bijsturen</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolor.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LET'S CONNECT EN FOOTER -->
+  <footer class="kader" id="connect">
+    <div class="kaart connect">
+      <div class="cirkel"></div>
+      <div class="connect-tekst">
+        <h2>Let’s connect</h2>
+        <p>Aarzel niet om mij te contacteren bij vragen, interesse of een gesprek</p>
+        <a class="button geel" href="mailto:daelemans.kasper@gmail.com">Stuur een mailtje</a>
+      </div>
+      <div class="contact">
+        <div class="contact-item">
+          <img src="beelden/mail.svg" alt="">
+          <div>
+            <p class="label">E-mail</p>
+            <a class="gegeven" href="mailto:daelemans.kasper@gmail.com">daelemans.kasper@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <img src="beelden/telefoon.svg" alt="">
+          <div>
+            <p class="label">Telefoon</p>
+            <a class="gegeven" href="tel:+32468227983">0468/22.79.83</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="balk">
+      <p class="logo">Portfolio</p>
+      <div class="balk-rechts">
+        <nav aria-label="Footermenu">
+          <a href="#home">Home</a>
+          <a href="over-mij.html">Over mij</a>
+          <a href="projecten.html">Projecten</a>
+          <a href="#connect">Let’s connect</a>
+        </nav>
+        <div class="socials">
+          <a href="https://www.instagram.com/kasper_dlns" target="_blank" rel="noopener"><img src="beelden/instagram.svg" alt="Instagram"></a>
+          <a href="https://www.linkedin.com/in/kasper-daelemans-875b2b1a0/" target="_blank" rel="noopener"><img src="beelden/linkedin.svg" alt="LinkedIn"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* ---------- MOBIELE VERSIE ----------
+   Geldt op schermen smaller dan 1100px en komt bovenop style.css.
+   Alle maten komen uit je Figma-frame van 390 breed. */
+
+body { min-width: 0; }
+
+h2 { font-size: 40px; line-height: 41.3px; }
+h3 { white-space: normal; }
+
+.top, main, footer { width: min(100% - 32px, 560px); }
+
+/* Mobiel is er nog geen meescrollend menu. */
+.scrollbalk { display: none; }
+
+.button { display: block; padding-inline: 0; text-align: center; }
+
+/* ---------- KADER VAN HERO EN FOOTER ---------- */
+
+.kader { gap: 16px; padding: 16px; border-radius: 24px; }
+.kaart { border-radius: 16px; }
+.balk { display: block; }
+.logo { display: none; }
+
+/* ---------- HAMBURGERMENU ---------- */
+
+/* De hele groene balk is aantikbaar, niet enkel het icoon. */
+.menuknop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% + 32px);
+  margin: -16px;
+  padding: 16px;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font: 700 20px/28px "Forager Menu", var(--titel);
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.streepjes { position: relative; width: 24px; height: 20px; }
+.streepjes span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3.4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: translate 0.25s ease-out, rotate 0.25s ease-out, opacity 0.15s;
+}
+.streepjes span:nth-child(1) { top: 0; }
+.streepjes span:nth-child(2) { top: 8.3px; }
+.streepjes span:nth-child(3) { top: 16.6px; }
+
+/* Open: de streepjes worden een kruisje. */
+.open .streepjes span:nth-child(1) { translate: 0 8.3px; rotate: 45deg; }
+.open .streepjes span:nth-child(2) { opacity: 0; }
+.open .streepjes span:nth-child(3) { translate: 0 -8.3px; rotate: -45deg; }
+
+/* Dicht is het menu 0 hoog. Open duwt het de witte kaart naar beneden. */
+.top nav {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: height 0.25s ease-out, visibility 0.25s;
+}
+.top .open nav { height: 176px; visibility: visible; }
+.top nav a { display: block; line-height: 44px; }
+.top nav a:first-child { margin-top: 8px; }
+
+.direct nav, .direct .streepjes span { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .top nav, .streepjes span { transition: none; }
+}
+
+/* ---------- NAAM EN HERO ---------- */
+
+.top { padding-top: 32px; }
+
+.naam {
+  max-width: 300px;
+  margin: 0 auto 8px;
+  font-size: 48px;
+  line-height: 63.8px;
+  white-space: normal;
+}
+.top .kader { box-shadow: 0 -44px 42px var(--white); }
+
+.hero { display: block; height: auto; padding: 16px; }
+.hero .cirkel, .portret { display: none; }
+
+.hero-tekst h1 { margin: 8px 0; font-size: 30px; line-height: 46.8px; white-space: normal; }
+.intro { width: auto; margin: 0 0 32px; }
+
+/* ---------- PORTFOLIO ---------- */
+
+.projecten { margin-top: 72px; scroll-margin-top: 32px; text-align: left; }
+.projecten > p { margin-top: 16px; }
+
+.cards { flex-direction: column; gap: 40px; margin: 24px 0; }
+.card { width: 100%; }
+.card:nth-child(2) { order: 1; } /* Unhoused staat mobiel als laatste */
+.card h3 { font-size: 28px; line-height: 47.2px; }
+
+.foto, .ricardo .foto { height: auto; aspect-ratio: 358 / 216; margin-bottom: 8px; }
+.foto.unhoused { object-position: 50% 24.2%; }
+.ricardo .foto { object-position: 50% 0; }
+
+.pijl { top: -1.6px; right: -1.6px; left: auto; width: 91px; }
+
+/* ---------- MIJN AANPAK ---------- */
+
+.aanpak { margin-top: 72px; text-align: left; }
+.aanpak > p { margin: 16px 0 32px; }
+
+.stappen { display: block; }
+.stap { width: auto; padding: 0 8px; }
+.stap h3 { font-size: 38px; line-height: 64px; }
+.nummer { margin-bottom: -63.8px; font-size: 166px; line-height: 166.8px; }
+
+/* Stap 2 en 4 staan rechts. */
+.stap:nth-child(even) { text-align: right; }
+.stap:nth-child(even) .nummer { margin-left: auto; margin-right: -8px; }
+.stap:nth-child(even) .punt { display: none; }
+
+/* ---------- LET'S CONNECT EN FOOTER ---------- */
+
+footer { margin-block: 72px 32px; }
+#connect { scroll-margin-top: 32px; }
+
+.connect { display: block; min-height: 0; padding: 24px 16px; }
+.connect .cirkel {
+  top: calc(100% - 184px);
+  left: 50%;
+  width: 147.2%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.connect-tekst { position: relative; width: auto; }
+.connect-tekst h2 { font-size: 30px; line-height: 46.8px; }
+.connect-tekst p { margin: 16px 0 32px; }
+
+.contact { position: relative; top: auto; left: auto; translate: none; gap: 16px; margin-top: 72px; }
+.contact-item { align-items: center; gap: 20px; }
+.contact-item > img { width: 43px; height: 43px; }
+.contact-item > div { width: auto; }
+.gegeven { display: block; font: 400 min(16px, 4.2vw)/27.8px var(--tekst); }
+
+.balk-rechts { display: block; }
+footer nav { flex-direction: column; gap: 16px; text-align: center; }
+.socials { justify-content: center; margin-top: 16px; }
+
+/* Heel smalle gsm's: zo past je mailadres nog op één regel. */
+@media (max-width: 350px) {
+  .contact-item { gap: 10px; }
+  .gegeven { font-size: 12.5px; }
+}
