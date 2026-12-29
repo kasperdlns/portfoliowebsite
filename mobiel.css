@@ -7,6 +7,9 @@ body { min-width: 0; }
 h2 { font-size: 40px; line-height: 41.3px; }
 h3 { white-space: normal; }
 
+/* Sectietitels staan in het midden, zo vallen ze op tussen de cards. */
+main h2, .projecten > p, .aanpak > p { text-align: center; }
+
 .top, main, footer { width: min(100% - 32px, 560px); }
 
 /* Mobiel is er nog geen meescrollend menu. */
@@ -174,12 +177,12 @@ footer nav { flex-direction: column; gap: 16px; text-align: center; }
 
 /* Mijn verhaal */
 .verhaal { display: block; margin-top: 72px; padding-left: 0; }
-.verhaal h2 { width: auto; margin-bottom: 16px; line-height: 41.3px; text-align: left; }
+.verhaal h2 { width: auto; margin-bottom: 16px; line-height: 41.3px; text-align: center; }
 .verhaal-tekst { width: auto; }
 
 /* Wat ik kan */
 .kunnen { margin-top: 72px; }
-.kunnen h2 { margin-bottom: 24px; text-align: left; }
+.kunnen h2 { margin-bottom: 24px; }
 
 .kolommen { flex-direction: column; gap: 40px; }
 .kolom { width: auto; padding-left: 0; }
@@ -210,7 +213,6 @@ footer nav { flex-direction: column; gap: 16px; text-align: center; }
 
 /* Andere projecten */
 .overzicht { margin-top: 72px; }
-.overzicht h2 { text-align: left; }
 .overzicht .cards + .cards { margin: 40px 0 0; }
 
 /* Heel smalle gsm's: zo past je mailadres nog op één regel. */
