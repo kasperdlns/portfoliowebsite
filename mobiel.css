@@ -93,7 +93,7 @@ h3 { white-space: normal; }
 .hero { display: block; height: auto; padding: 16px; }
 .hero .cirkel, .portret { display: none; }
 
-.hero-tekst h1 { margin: 8px 0; font-size: 30px; line-height: 46.8px; white-space: normal; }
+.hero-tekst h1, .hero-tekst h2 { margin: 8px 0; font-size: 30px; line-height: 46.8px; white-space: normal; }
 .intro { width: auto; margin: 0 0 32px; }
 
 /* ---------- PORTFOLIO ---------- */
@@ -103,12 +103,12 @@ h3 { white-space: normal; }
 
 .cards { flex-direction: column; gap: 40px; margin: 24px 0; }
 .card { width: 100%; }
-.card:nth-child(2) { order: 1; } /* Unhoused staat mobiel als laatste */
+.projecten .card:nth-child(2) { order: 1; } /* Unhoused staat mobiel als laatste */
 .card h3 { font-size: 28px; line-height: 47.2px; }
 
 .foto, .ricardo .foto { height: auto; aspect-ratio: 358 / 216; margin-bottom: 8px; }
 .foto.unhoused { object-position: 50% 24.2%; }
-.ricardo .foto { object-position: 50% 0; }
+.foto[src*="ricardo"] { object-position: 50% 0; }
 
 .pijl { top: -1.6px; right: -1.6px; left: auto; width: 91px; }
 
@@ -155,6 +155,58 @@ footer { margin-block: 72px 32px; }
 .balk-rechts { display: block; }
 footer nav { flex-direction: column; gap: 16px; text-align: center; }
 .socials { justify-content: center; margin-top: 16px; }
+
+/* ---------- PAGINA OVER MIJ ---------- */
+
+/* Portret onder de tekst, met de cirkel erachter zoals op desktop. */
+.over-mij-hero { padding-bottom: 0; }
+.over-mij-hero .intro { margin-bottom: 24px; }
+.over-mij-hero .portret { display: block; position: relative; right: auto; width: 190px; height: auto; margin-inline: auto; }
+.over-mij-hero .cirkel {
+  display: block;
+  top: auto;
+  bottom: -40px;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  translate: -50% 0;
+}
+
+/* Mijn verhaal */
+.verhaal { display: block; margin-top: 72px; padding-left: 0; }
+.verhaal h2 { width: auto; margin-bottom: 16px; line-height: 41.3px; text-align: left; }
+.verhaal-tekst { width: auto; }
+
+/* Wat ik kan */
+.kunnen { margin-top: 72px; }
+.kunnen h2 { margin-bottom: 24px; text-align: left; }
+
+.kolommen { flex-direction: column; gap: 40px; }
+.kolom { width: auto; padding-left: 0; }
+.kolom h3 { font-size: 28px; line-height: 47.2px; }
+.icoon { height: 64px; margin-bottom: 8px; }
+.icoon.sitemap { height: 56px; margin-top: 0; }
+
+/* Werken met mij */
+.werken { margin-top: 72px; text-align: left; }
+.werken h2 { line-height: 41.3px; }
+.blokken { gap: 16px; width: auto; margin: 24px 0; }
+.blok { padding: 16px; }
+.blok h3 { margin-bottom: 8px; font-size: 24px; line-height: 32px; }
+.blok p { width: auto; }
+
+/* ---------- PAGINA PROJECTEN ---------- */
+
+/* Uitgelicht project: eerst het beeld, dan de tekst, net als bij de cards. */
+.uitgelicht { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.uitgelicht .hero-tekst { width: auto; }
+.uitgelicht .intro { margin-bottom: 32px; }
+.mockup { order: -1; width: 100%; height: auto; aspect-ratio: 358 / 216; border-radius: 16px; }
+
+/* Andere projecten */
+.overzicht { margin-top: 72px; }
+.overzicht h2 { text-align: left; }
+.overzicht .cards + .cards { margin: 40px 0 0; }
 
 /* Heel smalle gsm's: zo past je mailadres nog op één regel. */
 @media (max-width: 350px) {

@@ -2,11 +2,15 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <!-- Er is nog geen mobiel ontwerp: een telefoon toont voorlopig de verkleinde desktopversie. -->
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width">
+  <!-- Een tablet toont de verkleinde desktopversie, een gsm de mobiele versie. -->
+  <script>
+    if (Math.min(screen.width, screen.height) >= 600) document.querySelector("meta[name=viewport]").content = "width=1280";
+  </script>
   <title>Projecten | Kasper Daelemans</title>
   <link rel="stylesheet" href="https://use.typekit.net/lng4rnd.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobiel.css" media="(max-width: 1099px)">
 </head>
 <body>
 
@@ -25,7 +29,12 @@
     <div class="kader">
       <div class="balk">
         <p class="logo">Portfolio</p>
-        <nav aria-label="Hoofdmenu">
+        <!-- Enkel zichtbaar op gsm -->
+        <button class="menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu">
+          Menu
+          <span class="streepjes" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav id="hoofdmenu" aria-label="Hoofdmenu">
           <a href="index.html">Home</a>
           <a href="over-mij.html">Over mij</a>
           <a href="#home">Projecten</a>
