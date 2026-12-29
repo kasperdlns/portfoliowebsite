@@ -6,25 +6,7 @@
   font-weight: 100 900;
 }
 
-/* Forager komt van Adobe Fonts. Voorlopig leest de pagina het font dat
-   op je eigen Mac geactiveerd is. Voor een site die online staat, is een
-   webproject van Adobe Fonts nodig (een <link> in index.html). */
-@font-face {
-  font-family: "Forager Vet";
-  src: local("Forager Bold"), local("Forager-Bold");
-}
-@font-face {
-  font-family: "Forager Gewoon";
-  src: local("Forager Regular"), local("Forager-Regular"), local("Forager");
-}
-@font-face {
-  font-family: "Forager Knop";
-  src: local("Forager Regular Overlap"), local("Forager-RegularOverlap"), local("Forager-Regular-Overlap");
-}
-@font-face {
-  font-family: "Forager Menu";
-  src: local("Forager Bold Overlap"), local("Forager-BoldOverlap"), local("Forager-Bold-Overlap");
-}
+/* Forager komt van Adobe Fonts, via de <link> naar use.typekit.net in elke pagina. */
 
 /* ---------- STIJLEN UIT FIGMA ---------- */
 
@@ -37,9 +19,9 @@
   --tropical-teal: #82b9b5;
   --placeholder: #838383;
 
-  --titel: "Forager Vet", "Forager", "forager", sans-serif;
-  --nav: "Forager Gewoon", "Forager", "forager", sans-serif;
-  --knop: "Forager Knop", "Forager Gewoon", "Forager", "forager", sans-serif;
+  --titel: "forager", sans-serif;
+  --nav: "forager", sans-serif;
+  --knop: "forager-overlap", "forager", sans-serif;
   --tekst: "Roboto", sans-serif;
 
   /* 1 pixel in je Figma-frame van 1728 breed. Op een smaller scherm

@@ -34,7 +34,7 @@ h3 { white-space: normal; }
   border: 0;
   background: none;
   color: var(--white);
-  font: 700 20px/28px "Forager Menu", var(--titel);
+  font: 700 20px/28px var(--knop);
   letter-spacing: 0.07em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
