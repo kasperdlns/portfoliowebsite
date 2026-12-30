@@ -115,6 +115,7 @@ main h2, .projecten > p, .aanpak > p { text-align: center; }
 .foto[src*="ricardo"] { object-position: 50% 0; }
 
 .pijl { top: -1.6px; right: -1.6px; left: auto; width: 91px; }
+.card a::before { top: 12px; right: 12.4px; left: auto; width: 63px; height: 63px; }
 
 /* ---------- MIJN AANPAK ---------- */
 

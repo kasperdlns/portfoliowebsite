@@ -207,11 +207,25 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
 }
 
 /* Hover: de gele pijl wordt iets groter en krijgt een zachte schaduw.
-   De grijze pijl van Ricardo heeft geen link en doet dus niets. */
-.card a .pijl { transition: scale 0.15s ease-out, filter 0.15s ease-out; }
-.card a:focus-visible .pijl { scale: 1.12; filter: drop-shadow(0 6px 10px rgb(7 2 13 / 0.3)); }
+   De grijze pijl van Ricardo heeft geen link en doet dus niets.
+   De schaduw is een ronde vorm achter de pijl: een filter op het beeld geeft in Safari een vierkant. */
+.card a::before {
+  content: "";
+  position: absolute;
+  top: calc(-9.4 * var(--u));
+  left: calc(390.6 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 6px 18px rgb(7 2 13 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+.card a::before, .card a .pijl { transition: scale 0.15s ease-out, opacity 0.15s ease-out; }
+.card a:focus-visible::before, .card a:focus-visible .pijl { scale: 1.12; opacity: 1; }
 @media (hover: hover) {
-  .card a:hover .pijl { scale: 1.12; filter: drop-shadow(0 6px 10px rgb(7 2 13 / 0.3)); }
+  .card a:hover::before, .card a:hover .pijl { scale: 1.12; opacity: 1; }
 }
 
 /* ---------- MIJN AANPAK ---------- */
