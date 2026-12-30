@@ -42,3 +42,37 @@ if (menuknop) {
     }
   });
 }
+
+// Mijn aanpak op desktop: elke stap komt pas tevoorschijn als de vorige op zijn plaats staat.
+const stappen = [...document.querySelectorAll(".stap")];
+
+if (stappen.length) {
+  const metEffect = window.matchMedia("(min-width: 1100px) and (prefers-reduced-motion: no-preference)");
+  let gepland = false;
+
+  const toonStappen = () => {
+    gepland = false;
+    const trede = parseFloat(getComputedStyle(stappen[1]).marginTop);
+
+    stappen.forEach((stap, i) => {
+      if (!metEffect.matches || i === 0) {
+        stap.style.opacity = "";
+        return;
+      }
+      // Hoe ver deze stap nog van zijn plaats is: 1 = nog een hele trede, 0 = op zijn plaats.
+      const afstand = (stap.getBoundingClientRect().top - parseFloat(getComputedStyle(stap).top)) / trede;
+      stap.style.opacity = Math.min(1, Math.max(0, (1 - afstand) / 0.7));
+    });
+  };
+
+  const plan = () => {
+    if (!gepland) {
+      gepland = true;
+      requestAnimationFrame(toonStappen);
+    }
+  };
+
+  window.addEventListener("scroll", plan, { passive: true });
+  window.addEventListener("resize", plan);
+  toonStappen();
+}

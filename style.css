@@ -248,10 +248,11 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   font: 700 calc(166 * var(--u))/calc(166.8 * var(--u)) var(--titel);
 }
 
-/* Scrolleffect op desktop: de stappen staan als een trap en schuiven één voor één naast elkaar.
-   --trede = hoeveel lager elke volgende stap begint, top = waar ze blijven plakken. */
+/* Scrolleffect op desktop: de stappen schuiven één voor één naast elkaar.
+   --trede = hoe ver je scrolt per stap, top = waar ze blijven plakken.
+   script.js zorgt dat een stap pas zichtbaar wordt als die aan de beurt is. */
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .stappen { --trede: calc(200 * var(--u)); align-items: flex-start; }
+  .stappen { --trede: calc(240 * var(--u)); align-items: flex-start; }
   .stap { position: sticky; top: 160px; min-height: calc(180px + 180 * var(--u)); }
   .stap:nth-child(2) { margin-top: var(--trede); }
   .stap:nth-child(3) { margin-top: calc(2 * var(--trede)); }
