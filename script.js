@@ -43,36 +43,41 @@ if (menuknop) {
   });
 }
 
-// Mijn aanpak en Wat ik kan op desktop: elke stap komt pas tevoorschijn als de vorige op zijn plaats staat.
-const stappen = [...document.querySelectorAll(".stap, .kolom")];
+// Mijn aanpak en Wat ik kan op desktop: titel en beschrijving blijven staan,
+// en elk item schuift er pas bij als het vorige op zijn plaats staat.
+const vast = document.querySelector(".vast");
 
-if (stappen.length) {
-  const metEffect = window.matchMedia("(min-width: 1100px) and (prefers-reduced-motion: no-preference)");
+if (vast) {
+  const sectie = vast.parentElement;
+  const items = [...vast.querySelectorAll(".stap, .kolom")];
+  const metEffect = window.matchMedia("(min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
   let gepland = false;
 
-  const toonStappen = () => {
+  const toonItems = () => {
     gepland = false;
-    const trede = parseFloat(getComputedStyle(stappen[1]).marginTop);
+    const trede = vast.nextElementSibling.offsetHeight / (items.length - 1);
+    const gescrold = vast.getBoundingClientRect().top - sectie.getBoundingClientRect().top;
 
-    stappen.forEach((stap, i) => {
+    items.forEach((item, i) => {
       if (!metEffect.matches || i === 0) {
-        stap.style.opacity = "";
+        item.style.translate = item.style.opacity = "";
         return;
       }
-      // Hoe ver deze stap nog van zijn plaats is: 1 = nog een hele trede, 0 = op zijn plaats.
-      const afstand = (stap.getBoundingClientRect().top - parseFloat(getComputedStyle(stap).top)) / trede;
-      stap.style.opacity = Math.min(1, Math.max(0, (1 - afstand) / 0.7));
+      // Hoeveel pixels dit item nog onder zijn eindplaats staat.
+      const rest = Math.max(0, i * trede - gescrold);
+      item.style.translate = `0 ${rest}px`;
+      item.style.opacity = Math.min(1, Math.max(0, (1 - rest / trede) / 0.7));
     });
   };
 
   const plan = () => {
     if (!gepland) {
       gepland = true;
-      requestAnimationFrame(toonStappen);
+      requestAnimationFrame(toonItems);
     }
   };
 
   window.addEventListener("scroll", plan, { passive: true });
   window.addEventListener("resize", plan);
-  toonStappen();
+  toonItems();
 }

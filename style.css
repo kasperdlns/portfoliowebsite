@@ -231,7 +231,7 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
 /* ---------- MIJN AANPAK ---------- */
 
 .aanpak { margin-top: calc(200 * var(--u)); color: #000; text-align: center; }
-.aanpak > p { margin: calc(32 * var(--u)) 0; }
+.aanpak .vast > p { margin: calc(32 * var(--u)) 0; }
 
 .stappen { display: flex; justify-content: space-between; text-align: left; }
 
@@ -248,17 +248,16 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   font: 700 calc(166 * var(--u))/calc(166.8 * var(--u)) var(--titel);
 }
 
-/* Scrolleffect op desktop bij Mijn aanpak (home) en Wat ik kan (over mij): de items schuiven één voor één naast elkaar.
-   --trede = hoe ver je scrolt per item, top = waar ze blijven plakken.
-   script.js zorgt dat een item pas zichtbaar wordt als het aan de beurt is. */
-@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .stappen, .kolommen { --trede: calc(130 * var(--u)); align-items: flex-start; }
-  .stap, .kolom { position: sticky; top: 240px; }
-  .stap { min-height: calc(180px + 180 * var(--u)); }
-  .kolom { min-height: 320px; }
-  :is(.stap, .kolom):nth-child(2) { margin-top: var(--trede); }
-  :is(.stap, .kolom):nth-child(3) { margin-top: calc(2 * var(--trede)); }
-  :is(.stap, .kolom):nth-child(4) { margin-top: calc(3 * var(--trede)); }
+/* Scrolleffect op desktop bij Mijn aanpak (home) en Wat ik kan (over mij).
+   Titel, beschrijving en items blijven samen in beeld staan (.vast), terwijl de items er één voor één bij schuiven.
+   130 = hoe ver je scrolt per item, --extra = hoeveel items erbij komen.
+   Het schuiven en verschijnen zelf gebeurt in script.js. */
+@media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* Lege scrollruimte onder .vast: zo lang blijft alles staan. */
+  .vast + .scrollruimte { height: calc(var(--extra) * 130 * var(--u)); }
+  .aanpak { --extra: 3; }
+  .kunnen { --extra: 2; }
+  .vast { position: sticky; top: max(108px, 50vh - 240px); }
 }
 
 /* ---------- LET'S CONNECT EN FOOTER ---------- */

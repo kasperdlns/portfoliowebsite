@@ -9,7 +9,7 @@ h2 { font-size: 40px; line-height: 41.3px; }
 h3 { white-space: normal; }
 
 /* Sectietitels staan in het midden, zo vallen ze op tussen de cards. */
-main h2, .projecten > p, .aanpak > p { text-align: center; }
+main h2, .projecten > p, .aanpak .vast > p { text-align: center; }
 
 .top, main, footer { width: min(100% - 32px, 560px); }
 
@@ -120,7 +120,7 @@ main h2, .projecten > p, .aanpak > p { text-align: center; }
 /* ---------- MIJN AANPAK ---------- */
 
 .aanpak { margin-top: 72px; text-align: left; }
-.aanpak > p { margin: 16px 0 32px; }
+.aanpak .vast > p { margin: 16px 0 32px; }
 
 .stappen { display: block; }
 .stap { width: auto; padding: 0 8px; }
