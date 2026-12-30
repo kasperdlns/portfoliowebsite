@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lijst van alle pagina's voor Google. Nieuwe pagina op de site? Voeg hier een regel toe. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kasperdaelemans.be/</loc></url>
+  <url><loc>https://kasperdaelemans.be/over-mij.html</loc></url>
+  <url><loc>https://kasperdaelemans.be/projecten.html</loc></url>
+  <url><loc>https://kasperdaelemans.be/steltenlopers.html</loc></url>
+  <url><loc>https://kasperdaelemans.be/unhoused.html</loc></url>
+</urlset>
