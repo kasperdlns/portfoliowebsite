@@ -206,6 +206,14 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   width: calc(92 * var(--u));
 }
 
+/* Hover: de gele pijl wordt iets groter en krijgt een zachte schaduw.
+   De grijze pijl van Ricardo heeft geen link en doet dus niets. */
+.card a .pijl { transition: scale 0.15s ease-out, filter 0.15s ease-out; }
+.card a:focus-visible .pijl { scale: 1.12; filter: drop-shadow(0 6px 10px rgb(7 2 13 / 0.3)); }
+@media (hover: hover) {
+  .card a:hover .pijl { scale: 1.12; filter: drop-shadow(0 6px 10px rgb(7 2 13 / 0.3)); }
+}
+
 /* ---------- MIJN AANPAK ---------- */
 
 .aanpak { margin-top: calc(200 * var(--u)); color: #000; text-align: center; }
