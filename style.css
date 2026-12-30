@@ -252,8 +252,8 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
    --trede = hoe ver je scrolt per item, top = waar ze blijven plakken.
    script.js zorgt dat een item pas zichtbaar wordt als het aan de beurt is. */
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .stappen, .kolommen { --trede: calc(240 * var(--u)); align-items: flex-start; }
-  .stap, .kolom { position: sticky; top: 160px; }
+  .stappen, .kolommen { --trede: calc(130 * var(--u)); align-items: flex-start; }
+  .stap, .kolom { position: sticky; top: 240px; }
   .stap { min-height: calc(180px + 180 * var(--u)); }
   .kolom { min-height: 320px; }
   :is(.stap, .kolom):nth-child(2) { margin-top: var(--trede); }
