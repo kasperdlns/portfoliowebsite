@@ -257,7 +257,12 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   .vast + .scrollruimte { height: calc(var(--extra) * 130 * var(--u)); }
   .aanpak { --extra: 3; }
   .kunnen { --extra: 2; }
-  .vast { position: sticky; top: max(108px, 50vh - 240px); }
+  .vast { position: sticky; top: max(108px, min(50vh - 240px, 200 * var(--u) + 60px)); }
+
+  /* Het effect speelt één keer. Daarna staat alles gewoon op zijn plaats, ook als je terug omhoog scrolt. */
+  .klaar .vast { position: relative; top: calc(var(--extra) * 130 * var(--u)); }
+  .opgeruimd .vast { position: static; }
+  .opgeruimd .scrollruimte { display: none; }
 }
 
 /* ---------- LET'S CONNECT EN FOOTER ---------- */
