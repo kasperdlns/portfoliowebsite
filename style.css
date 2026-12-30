@@ -248,15 +248,17 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   font: 700 calc(166 * var(--u))/calc(166.8 * var(--u)) var(--titel);
 }
 
-/* Scrolleffect op desktop: de stappen schuiven één voor één naast elkaar.
-   --trede = hoe ver je scrolt per stap, top = waar ze blijven plakken.
-   script.js zorgt dat een stap pas zichtbaar wordt als die aan de beurt is. */
+/* Scrolleffect op desktop bij Mijn aanpak (home) en Wat ik kan (over mij): de items schuiven één voor één naast elkaar.
+   --trede = hoe ver je scrolt per item, top = waar ze blijven plakken.
+   script.js zorgt dat een item pas zichtbaar wordt als het aan de beurt is. */
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .stappen { --trede: calc(240 * var(--u)); align-items: flex-start; }
-  .stap { position: sticky; top: 160px; min-height: calc(180px + 180 * var(--u)); }
-  .stap:nth-child(2) { margin-top: var(--trede); }
-  .stap:nth-child(3) { margin-top: calc(2 * var(--trede)); }
-  .stap:nth-child(4) { margin-top: calc(3 * var(--trede)); }
+  .stappen, .kolommen { --trede: calc(240 * var(--u)); align-items: flex-start; }
+  .stap, .kolom { position: sticky; top: 160px; }
+  .stap { min-height: calc(180px + 180 * var(--u)); }
+  .kolom { min-height: 320px; }
+  :is(.stap, .kolom):nth-child(2) { margin-top: var(--trede); }
+  :is(.stap, .kolom):nth-child(3) { margin-top: calc(2 * var(--trede)); }
+  :is(.stap, .kolom):nth-child(4) { margin-top: calc(3 * var(--trede)); }
 }
 
 /* ---------- LET'S CONNECT EN FOOTER ---------- */

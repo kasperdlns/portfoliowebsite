@@ -43,8 +43,8 @@ if (menuknop) {
   });
 }
 
-// Mijn aanpak op desktop: elke stap komt pas tevoorschijn als de vorige op zijn plaats staat.
-const stappen = [...document.querySelectorAll(".stap")];
+// Mijn aanpak en Wat ik kan op desktop: elke stap komt pas tevoorschijn als de vorige op zijn plaats staat.
+const stappen = [...document.querySelectorAll(".stap, .kolom")];
 
 if (stappen.length) {
   const metEffect = window.matchMedia("(min-width: 1100px) and (prefers-reduced-motion: no-preference)");
