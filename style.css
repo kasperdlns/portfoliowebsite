@@ -260,8 +260,8 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
   .scrollruimte { height: 900px; }
 
   /* Het effect speelt één keer. Daarna staat alles gewoon op zijn plaats, ook als je terug omhoog scrolt. */
-  .klaar .vast { position: relative; top: 900px; }
-  .opgeruimd .vast { position: static; }
+  /* .vast blijft daarna sticky: bij een wissel naar static knippert de sectie in Safari. */
+  .klaar:not(.opgeruimd) .vast { position: relative; top: 900px; }
   .opgeruimd .scrollruimte { display: none; }
 }
 
