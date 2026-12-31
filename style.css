@@ -249,18 +249,18 @@ nav { display: flex; gap: 32px; font: 400 20px/28px var(--nav); }
 }
 
 /* Scrolleffect op desktop bij Mijn aanpak (home) en Wat ik kan (over mij).
-   Titel, beschrijving en items blijven samen in beeld staan (.vast), terwijl de items er één voor één bij schuiven.
-   130 = hoe ver je scrolt per item, --extra = hoeveel items erbij komen.
-   Het schuiven en verschijnen zelf gebeurt in script.js. */
-@media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  /* Lege scrollruimte onder .vast: zo lang blijft alles staan. */
-  .vast + .scrollruimte { height: calc(var(--extra) * 130 * var(--u)); }
-  .aanpak { --extra: 3; }
-  .kunnen { --extra: 2; }
+   Titel, beschrijving en items blijven samen in beeld staan (.vast). Elke scroll laat één item verschijnen.
+   Het tellen van de scrolls gebeurt in script.js. Werkt enkel met een muis of trackpad. */
+@media (min-width: 1100px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .vast { position: sticky; top: max(108px, min(50vh - 240px, 200 * var(--u) + 60px)); }
+  .stap, .kolom { transition: translate 0.5s ease-out, opacity 0.5s ease-out; }
+  .wacht { translate: 0 calc(130 * var(--u)); opacity: 0; }
+
+  /* Onzichtbare ruimte onder .vast, zodat een snelle scroll er niet voorbij schiet. */
+  .scrollruimte { height: 900px; }
 
   /* Het effect speelt één keer. Daarna staat alles gewoon op zijn plaats, ook als je terug omhoog scrolt. */
-  .klaar .vast { position: relative; top: calc(var(--extra) * 130 * var(--u)); }
+  .klaar .vast { position: relative; top: 900px; }
   .opgeruimd .vast { position: static; }
   .opgeruimd .scrollruimte { display: none; }
 }

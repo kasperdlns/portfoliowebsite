@@ -43,75 +43,169 @@ if (menuknop) {
   });
 }
 
-// Mijn aanpak en Wat ik kan op desktop: titel en beschrijving blijven staan,
-// en elk item schuift er pas bij als het vorige op zijn plaats staat.
+// Mijn aanpak en Wat ik kan op desktop: de sectie blijft staan en elke scroll toont één item.
 // Dat gebeurt één keer. Wie terug omhoog scrolt, ziet de sectie gewoon voorbijkomen.
 const vast = document.querySelector(".vast");
+const metEffect = window.matchMedia("(min-width: 1100px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-if (vast) {
+if (vast && metEffect.matches) {
+  const pagina = document.documentElement;
   const sectie = vast.parentElement;
   const ruimte = vast.nextElementSibling;
   const items = [...vast.querySelectorAll(".stap, .kolom")];
-  const metEffect = window.matchMedia("(min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
-  let gepland = false;
-  let verst = 0; // Hoe ver het effect al gevorderd is, van 0 tot 1. Gaat nooit terug.
+
+  let getoond = 1;        // Hoeveel items al zichtbaar zijn.
+  let klaar = false;      // Alles is getoond.
+  let vergrendeld = false; // De pagina staat stil, een scroll telt als "volgend item".
+  let vorigeStap = 0;     // Wanneer het laatste item verscheen.
+  let vorigWiel = 0;      // Wanneer je laatst naar beneden scrolde.
+  let piek = 0;           // De sterkste beweging van de huidige scroll.
+  let laagste = Infinity; // Hoe ver de huidige scroll al uitgebold is.
   let rust;
 
-  const toonItems = () => {
-    gepland = false;
+  items.slice(1).forEach((item) => item.classList.add("wacht"));
 
-    if (metEffect.matches && verst < 1) {
-      const gescrold = vast.getBoundingClientRect().top - sectie.getBoundingClientRect().top;
-      verst = Math.max(verst, Math.min(1, (gescrold + 1) / ruimte.offsetHeight));
-      if (verst === 1) sectie.classList.add("klaar");
-    }
+  const gescrold = () => vast.getBoundingClientRect().top - sectie.getBoundingClientRect().top;
 
-    const trede = ruimte.offsetHeight / (items.length - 1);
-    items.forEach((item, i) => {
-      if (!metEffect.matches || verst === 1 || i === 0) {
-        item.style.translate = item.style.opacity = "";
-        return;
-      }
-      // Hoeveel treden dit item nog onder zijn eindplaats staat.
-      const rest = Math.max(0, i - verst * (items.length - 1));
-      item.style.translate = `0 ${rest * trede}px`;
-      item.style.opacity = Math.min(1, Math.max(0, (1 - rest) / 0.7));
-    });
+  const vergrendel = () => {
+    vergrendeld = true;
+    vorigeStap = performance.now();
+    piek = 0;
+    laagste = Infinity;
+    pagina.style.scrollbarGutter = "stable";
+    pagina.style.overflowY = "hidden";
+    // Terug naar het begin van de scrollruimte. Dat zie je niet, want de sectie staat vast.
+    window.scrollBy({ top: 2 - gescrold(), behavior: "instant" });
   };
 
-  // Haalt na het effect de lege scrollruimte weg, op een moment dat je er niets van ziet.
+  const ontgrendel = () => {
+    vergrendeld = false;
+    pagina.style.overflowY = pagina.style.scrollbarGutter = "";
+  };
+
+  // Haalt de scrollruimte weg zonder dat het beeld verspringt.
   const ruimOp = () => {
-    if (!sectie.classList.contains("klaar") || !metEffect.matches) return;
-    const voor = vast.getBoundingClientRect().top;
     const onderBeeld = sectie.getBoundingClientRect().top >= window.innerHeight;
+    const voor = vast.getBoundingClientRect().top;
     // Boven de titel is er enkel witruimte (de marge) en het menu, dus daar valt het niet op.
     const vrij = parseFloat(getComputedStyle(sectie).marginTop) + document.querySelector(".scrollbalk").offsetHeight;
     if (voor > vrij && !onderBeeld) return;
 
-    const pagina = document.documentElement;
     pagina.style.overflowAnchor = "none";
     sectie.classList.add("opgeruimd");
-    if (!onderBeeld) {
-      window.scrollBy({ top: vast.getBoundingClientRect().top - voor, behavior: "instant" });
-    }
+    if (!onderBeeld) window.scrollBy({ top: vast.getBoundingClientRect().top - voor, behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => { pagina.style.overflowAnchor = ""; }));
-    window.removeEventListener("scroll", bijScroll);
+    stop();
   };
 
-  const plan = () => {
-    if (!gepland) {
-      gepland = true;
-      requestAnimationFrame(toonItems);
+  const toonVolgende = () => {
+    items[getoond].classList.remove("wacht");
+    getoond += 1;
+    vorigeStap = performance.now();
+    piek = 0;
+    laagste = Infinity;
+    if (getoond === items.length) klaar = true;
+  };
+
+  const laatLos = () => {
+    if (!vergrendeld) return;
+    ruimOp();
+    ontgrendel();
+  };
+
+  const bijWiel = (e) => {
+    if (e.ctrlKey || !e.deltaY) return;
+    const nu = performance.now();
+
+    if (e.deltaY < 0) {
+      if (vergrendeld) klaar ? laatLos() : ontgrendel();
+      vorigWiel = 0;
+      return;
+    }
+
+    const kracht = Math.abs(e.deltaY);
+    const pauze = nu - vorigWiel;
+    vorigWiel = nu;
+    if (!vergrendeld) {
+      bijScroll();
+      return;
+    }
+
+    // Een trackpad bolt na het loslaten nog even uit. Dat mag niet als een nieuwe scroll tellen.
+    const sinds = nu - vorigeStap;
+    const nieuw = pauze > 120
+      || (sinds > 300 && kracht > 8 && kracht > laagste * 2)
+      || (sinds > 800 && kracht > 4 && kracht >= piek * 0.8);
+    laagste = kracht >= piek ? kracht : Math.min(laagste, kracht);
+    piek = Math.max(piek, kracht);
+
+    if (klaar) {
+      clearTimeout(rust);
+      if (nieuw) laatLos();
+      else rust = setTimeout(laatLos, 130);
+    } else if (nieuw) {
+      toonVolgende();
+      if (klaar) {
+        clearTimeout(rust);
+        rust = setTimeout(laatLos, 130);
+      }
+    }
+  };
+
+  const bijToets = (e) => {
+    if (e.target.closest("a, button") && e.key !== "PageDown" && e.key !== "ArrowDown") return;
+    const omlaag = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+    if (omlaag) vorigWiel = performance.now();
+    if (!vergrendeld) return;
+
+    if (omlaag) {
+      e.preventDefault();
+      if (!klaar) toonVolgende();
+      else laatLos();
+    } else if (["ArrowUp", "PageUp", "Home", "End", " "].includes(e.key)) {
+      ontgrendel();
     }
   };
 
   const bijScroll = () => {
-    plan();
     clearTimeout(rust);
-    rust = setTimeout(ruimOp, 200);
+    if (vergrendeld) {
+      // Een klik in het menu brengt je ergens anders heen: dan laten we los.
+      if (gescrold() > 0 && gescrold() < ruimte.offsetHeight) return;
+      ontgrendel();
+    }
+
+    const ver = gescrold();
+    const zelfGescrold = performance.now() - vorigWiel < 400;
+    if (!klaar && zelfGescrold && ver > 0) {
+      vergrendel();
+    } else if (ver >= ruimte.offsetHeight - 1) {
+      // Voorbij gegaan via een link of de scrollbalk: alles gewoon tonen.
+      klaar = true;
+      items.forEach((item) => item.classList.remove("wacht"));
+      sectie.classList.add("klaar");
+      rust = setTimeout(ruimOp, 200);
+    }
   };
 
+  // Wordt het venster te klein voor het effect, dan staat alles er gewoon.
+  const bijVenster = () => {
+    if (metEffect.matches) return;
+    ontgrendel();
+    items.forEach((item) => item.classList.remove("wacht"));
+    sectie.classList.add("opgeruimd");
+    stop();
+  };
+
+  const stop = () => {
+    window.removeEventListener("wheel", bijWiel);
+    window.removeEventListener("keydown", bijToets);
+    window.removeEventListener("scroll", bijScroll);
+    metEffect.removeEventListener("change", bijVenster);
+  };
+
+  window.addEventListener("wheel", bijWiel, { passive: true });
+  window.addEventListener("keydown", bijToets);
   window.addEventListener("scroll", bijScroll, { passive: true });
-  window.addEventListener("resize", plan);
-  toonItems();
+  metEffect.addEventListener("change", bijVenster);
 }
