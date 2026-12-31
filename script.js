@@ -95,7 +95,17 @@ if (vast && metEffect.matches) {
     sectie.classList.add("opgeruimd");
     if (!onderBeeld) window.scrollBy({ top: vast.getBoundingClientRect().top - voor, behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => { pagina.style.overflowAnchor = ""; }));
-    stop();
+    if (!vergrendeld) stop();
+  };
+
+  // Wat onder de sectie staat (zoals de footer) komt samen met het laatste item rustig in beeld.
+  const toonVervolg = () => {
+    const vervolg = [...document.querySelectorAll("main > *, footer")]
+      .filter((deel) => sectie.compareDocumentPosition(deel) & Node.DOCUMENT_POSITION_FOLLOWING);
+    vervolg.forEach((deel) => deel.animate(
+      [{ opacity: 0, translate: "0 60px" }, { opacity: 1, translate: "0 0" }],
+      { duration: 500, easing: "ease-out" },
+    ));
   };
 
   const toonVolgende = () => {
@@ -104,13 +114,17 @@ if (vast && metEffect.matches) {
     vorigeStap = performance.now();
     piek = 0;
     laagste = Infinity;
-    if (getoond === items.length) klaar = true;
+    if (getoond === items.length) {
+      klaar = true;
+      ruimOp();
+      toonVervolg();
+    }
   };
 
   const laatLos = () => {
     if (!vergrendeld) return;
-    ruimOp();
     ontgrendel();
+    stop();
   };
 
   const bijWiel = (e) => {
@@ -161,13 +175,14 @@ if (vast && metEffect.matches) {
     if (omlaag) {
       e.preventDefault();
       if (!klaar) toonVolgende();
-      else laatLos();
+      if (klaar) laatLos();
     } else if (["ArrowUp", "PageUp", "Home", "End", " "].includes(e.key)) {
-      ontgrendel();
+      klaar ? laatLos() : ontgrendel();
     }
   };
 
   const bijScroll = () => {
+    if (vergrendeld && klaar) return;
     clearTimeout(rust);
     if (vergrendeld) {
       // Een klik in het menu brengt je ergens anders heen: dan laten we los.
