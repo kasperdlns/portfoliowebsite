@@ -68,6 +68,9 @@ if (vast && metEffect.matches) {
 
   const gescrold = () => vast.getBoundingClientRect().top - sectie.getBoundingClientRect().top;
 
+  // Staat de sectie op haar vaste plek in beeld? (Op een pixel na, door afronding.)
+  const staatVast = () => Math.abs(vast.getBoundingClientRect().top - parseFloat(getComputedStyle(vast).top)) < 2;
+
   // Zolang de pagina stilstaat, mag een scroll (en het uitbollen ervan) haar niet verschuiven.
   const houTegen = (e) => {
     if (e.cancelable && !e.ctrlKey) e.preventDefault();
@@ -82,7 +85,8 @@ if (vast && metEffect.matches) {
     pagina.style.scrollbarGutter = "stable";
     pagina.style.overflowY = "hidden";
     // Terug naar het begin van de scrollruimte. Dat zie je niet, want de sectie staat vast.
-    window.scrollBy({ top: 2 - gescrold(), behavior: "instant" });
+    // Zo staat ze al op haar gewone plek en verschuift er niets als de ruimte straks verdwijnt.
+    window.scrollBy({ top: -gescrold(), behavior: "instant" });
   };
 
   const ontgrendel = () => {
@@ -101,7 +105,8 @@ if (vast && metEffect.matches) {
 
     pagina.style.overflowAnchor = "none";
     sectie.classList.add("opgeruimd");
-    if (!onderBeeld) window.scrollBy({ top: vast.getBoundingClientRect().top - voor, behavior: "instant" });
+    const verschil = vast.getBoundingClientRect().top - voor;
+    if (!onderBeeld && Math.abs(verschil) >= 1) window.scrollBy({ top: verschil, behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => { pagina.style.overflowAnchor = ""; }));
     if (!vergrendeld) stop();
   };
@@ -204,7 +209,7 @@ if (vast && metEffect.matches) {
     clearTimeout(rust);
     if (vergrendeld) {
       // Een klik in het menu brengt je ergens anders heen: dan laten we los.
-      if (gescrold() > 0 && gescrold() < ruimte.offsetHeight) return;
+      if (staatVast()) return;
       ontgrendel();
     }
 
